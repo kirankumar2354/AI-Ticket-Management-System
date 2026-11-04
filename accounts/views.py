@@ -1,0 +1,40 @@
+from django.shortcuts import render
+from rest_framework import generics
+from .serializers import RegisterSerializer, PasswordResetSerializer
+from rest_framework.response import Response
+from rest_framework import status
+from django.contrib.auth.models import Group
+from rest_framework.permissions import IsAdminUser
+
+# Create your views here.
+
+
+class RegisterView(generics.CreateAPIView):
+    serializer_class = RegisterSerializer
+
+class PasswordResetView(generics.GenericAPIView):
+    serializer_class = PasswordResetSerializer
+
+    def post(self, request):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        return Response(
+            {"message": "Password reset successful"},
+            status=status.HTTP_200_OK
+        )
+
+class CreateRolesView(generics.GenericAPIView):
+    permission_classes = [IsAdminUser]
+
+    def post(self, request):
+        roles = ['Admin', 'Agent', 'Customer']
+
+        for role in roles:
+            Group.objects.get_or_create(name=role)
+
+        return Response(
+            {"message": "Roles created successfully"},
+            status=status.HTTP_200_OK
+        )
