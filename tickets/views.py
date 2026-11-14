@@ -1,3 +1,102 @@
-from django.shortcuts import render
 
-# Create your views here.
+from django.db.models import Q
+from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.exceptions import PermissionDenied
+from .models import Ticket
+from .serializers import (
+    TicketSerializer,
+    TicketAssignmentSerializer,
+    TicketStatusSerializer
+)
+from rest_framework.permissions import IsAdminUser
+
+
+
+class CreateTicketView(generics.CreateAPIView):
+
+    serializer_class = TicketSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        user = self.request.user
+
+        if user.groups.filter(name='Customer').exists():
+            serializer.save(customer=user, created_by=user)
+
+        elif user.groups.filter(name='Agent').exists():
+            serializer.save(created_by=user)
+
+        else:
+            raise PermissionDenied("Only Customers and Agents can create tickets.")
+
+
+class TicketListView(generics.ListAPIView):
+
+    serializer_class = TicketSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.is_superuser or user.is_staff:
+            return Ticket.objects.all()
+
+        if user.groups.filter(name='Agent').exists():
+            return Ticket.objects.filter(
+                Q(agent=user) | Q(created_by=user)
+            ).distinct()
+
+        if user.groups.filter(name='Customer').exists():
+            return Ticket.objects.filter(customer=user)
+
+        return Ticket.objects.none()
+
+
+class AssignTicketView(generics.UpdateAPIView):
+
+    queryset = Ticket.objects.all()
+    serializer_class = TicketAssignmentSerializer
+    permission_classes = [IsAdminUser]
+
+
+class TicketStatusView(generics.UpdateAPIView):
+
+    queryset = Ticket.objects.all()
+    serializer_class = TicketStatusSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self):
+        ticket = super().get_object()
+        user = self.request.user
+
+        if user.is_superuser or user.is_staff:
+            return ticket
+
+        if user.groups.filter(name='Agent').exists() and ticket.agent_id == user.id:
+            return ticket
+
+        raise PermissionDenied(
+            "You are not allowed to update this ticket."
+        )
+
+class TicketDetailView(generics.RetrieveAPIView):
+
+    serializer_class = TicketSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.is_superuser or user.is_staff:
+            return Ticket.objects.all()
+
+        if user.groups.filter(name='Agent').exists():
+            return Ticket.objects.filter(
+                Q(agent=user) | Q(created_by=user)
+            ).distinct()
+
+        if user.groups.filter(name='Customer').exists():
+            return Ticket.objects.filter(customer=user)
+
+        return Ticket.objects.none()
