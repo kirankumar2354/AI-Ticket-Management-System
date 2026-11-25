@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'tickets',
     'accounts',
     'rest_framework_simplejwt.token_blacklist',
+    'faqs',
 ]
 
 MIDDLEWARE = [
