@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 
 
 class TicketSerializer(serializers.ModelSerializer):
+    ticket_number = serializers.ReadOnlyField()
 
     class Meta:
         model = Ticket

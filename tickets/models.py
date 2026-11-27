@@ -59,5 +59,15 @@ class Ticket(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    @property
+    def ticket_number(self):
+        prefix = {
+            'Technical': 'TECH',
+            'Billing': 'BILL',
+            'General': 'GEN'
+        }
+
+        return f"{prefix.get(self.category, 'TKT')}-{self.id:03d}"
+
     def __str__(self):
         return self.title
