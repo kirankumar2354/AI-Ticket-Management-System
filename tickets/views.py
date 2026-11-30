@@ -1,6 +1,6 @@
 
 from django.db.models import Q
-from rest_framework.filters import SearchFilter
+from rest_framework.filters import SearchFilter,OrderingFilter
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
@@ -35,8 +35,10 @@ class CreateTicketView(generics.CreateAPIView):
 class TicketListView(generics.ListAPIView):
 
     serializer_class = TicketSerializer
-    filter_backends = [SearchFilter]
+    filter_backends = [SearchFilter,OrderingFilter]
     search_fields = ['title', 'description']
+    ordering_fields = ['created_at', 'title']
+    ordering = ['-created_at']
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
