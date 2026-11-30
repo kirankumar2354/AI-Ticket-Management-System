@@ -1,5 +1,6 @@
 
 from django.db.models import Q
+from rest_framework.filters import SearchFilter
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
@@ -34,6 +35,8 @@ class CreateTicketView(generics.CreateAPIView):
 class TicketListView(generics.ListAPIView):
 
     serializer_class = TicketSerializer
+    filter_backends = [SearchFilter]
+    search_fields = ['title', 'description']
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
@@ -52,7 +55,19 @@ class TicketListView(generics.ListAPIView):
 
         return Ticket.objects.none()
 
+    def filter_queryset(self, queryset):
+        queryset = super().filter_queryset(queryset)
 
+        category = self.request.query_params.get('category')
+        status = self.request.query_params.get('status')
+
+        if category:
+            queryset = queryset.filter(category__iexact=category)
+
+        if status:
+            queryset = queryset.filter(status__iexact=status)
+
+        return queryset
 class AssignTicketView(generics.UpdateAPIView):
 
     queryset = Ticket.objects.all()
