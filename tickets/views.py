@@ -2,6 +2,7 @@
 from django.db.models import Q
 from rest_framework.filters import SearchFilter,OrderingFilter
 from rest_framework import generics
+from .pagination import TicketPagination
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
 from .models import Ticket
@@ -37,6 +38,7 @@ class TicketListView(generics.ListAPIView):
     serializer_class = TicketSerializer
     filter_backends = [SearchFilter,OrderingFilter]
     search_fields = ['title', 'description']
+    pagination_class = TicketPagination
     ordering_fields = ['created_at', 'title']
     ordering = ['-created_at']
     permission_classes = [IsAuthenticated]
