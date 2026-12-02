@@ -1,7 +1,8 @@
 
-from django.db.models import Q
+from django.db.models import Q,Count
 from rest_framework.filters import SearchFilter,OrderingFilter
 from rest_framework import generics
+from rest_framework.response import Response
 from .pagination import TicketPagination
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.exceptions import PermissionDenied
@@ -119,3 +120,35 @@ class TicketDetailView(generics.RetrieveAPIView):
             return Ticket.objects.filter(customer=user)
 
         return Ticket.objects.none()
+class TicketStatsView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+
+        if user.is_superuser or user.is_staff:
+            tickets = Ticket.objects.all()
+        elif user.groups.filter(name='Agent').exists():
+            tickets = Ticket.objects.filter(
+                Q(agent=user) | Q(created_by=user)
+            ).distinct()
+        elif user.groups.filter(name='Customer').exists():
+            tickets = Ticket.objects.filter(customer=user)
+        else:
+            tickets = Ticket.objects.none()
+
+        total = tickets.count()
+
+        status_counts = tickets.values('status').annotate(
+            count=Count('id')
+        )
+
+        category_counts = tickets.values('category').annotate(
+            count=Count('id')
+        )
+
+        return Response({
+            'total_tickets': total,
+            'status_counts': status_counts,
+            'category_counts': category_counts
+        })

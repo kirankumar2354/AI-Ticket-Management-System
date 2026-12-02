@@ -4,9 +4,9 @@ from .views import (
     TicketListView,
     AssignTicketView,
     TicketStatusView,
-    TicketDetailView
+    TicketDetailView,
+    TicketStatsView
 )
-
 
 urlpatterns = [
     path('create/', CreateTicketView.as_view(), name='create_ticket'),
@@ -14,4 +14,5 @@ urlpatterns = [
      path('assign/<int:pk>/', AssignTicketView.as_view(), name='assign_ticket'),
      path('status/<int:pk>/', TicketStatusView.as_view(), name='ticket_status'),
      path('detail/<int:pk>/', TicketDetailView.as_view(), name='ticket_detail'),
+     path('stats/', TicketStatsView.as_view(), name='ticket_stats'),
 ]
