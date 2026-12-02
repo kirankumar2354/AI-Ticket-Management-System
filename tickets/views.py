@@ -2,6 +2,7 @@
 from django.db.models import Q,Count
 from rest_framework.filters import SearchFilter,OrderingFilter
 from rest_framework import generics
+from .ai_service import generate_ticket_reply
 from rest_framework.response import Response
 from .pagination import TicketPagination
 from rest_framework.permissions import IsAuthenticated
@@ -152,3 +153,31 @@ class TicketStatsView(generics.GenericAPIView):
             'status_counts': status_counts,
             'category_counts': category_counts
         })
+
+class AIReplyView(generics.GenericAPIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        title = request.data.get('title')
+        description = request.data.get('description')
+
+        if not title or not description:
+            return Response(
+                {'error': 'Title and description are required.'},
+                status=400
+            )
+
+        try:
+            reply = generate_ticket_reply(title, description)
+
+            return Response({
+                'reply': reply
+            })
+
+        except Exception as e:
+            print("Gemini AI Error:", repr(e))
+
+            return Response(
+                {'error': 'Unable to generate AI reply. Please try again.'},
+                status=503
+            )

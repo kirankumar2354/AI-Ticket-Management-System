@@ -5,7 +5,8 @@ from .views import (
     AssignTicketView,
     TicketStatusView,
     TicketDetailView,
-    TicketStatsView
+    TicketStatsView,
+    AIReplyView
 )
 
 urlpatterns = [
@@ -15,4 +16,5 @@ urlpatterns = [
      path('status/<int:pk>/', TicketStatusView.as_view(), name='ticket_status'),
      path('detail/<int:pk>/', TicketDetailView.as_view(), name='ticket_detail'),
      path('stats/', TicketStatsView.as_view(), name='ticket_stats'),
+     path('ai-reply/', AIReplyView.as_view(), name='ai_reply'),
 ]
