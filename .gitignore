@@ -16,4 +16,3 @@ postman/
 
 # Backup files
 settings_backup.py
-git check-ignore -v .env

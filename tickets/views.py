@@ -90,6 +90,7 @@ class TicketStatusView(generics.UpdateAPIView):
     def get_object(self):
         ticket = super().get_object()
         user = self.request.user
+      
 
         if user.is_superuser or user.is_staff:
             return ticket

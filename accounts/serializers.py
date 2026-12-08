@@ -92,3 +92,75 @@ class PasswordResetSerializer(serializers.Serializer):
         user.save()
 
         return user
+
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
+
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+
+    def validate(self, attrs):
+        data = super().validate(attrs)
+
+        user = self.user
+
+        if user.is_superuser or user.is_staff:
+            role = "Admin"
+        elif user.groups.filter(name="Agent").exists():
+            role = "Agent"
+        else:
+            role = "Customer"
+
+        data["role"] = role
+        data["username"] = user.username
+
+        return data
+    
+class AdminUserListSerializer(serializers.ModelSerializer):
+    role = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'role']
+
+    def get_role(self, obj):
+        if obj.is_superuser or obj.is_staff:
+            return 'Admin'
+
+        group = obj.groups.first()
+
+        if group:
+            return group.name
+
+        return None
+
+
+class AdminUpdateUserSerializer(serializers.ModelSerializer):
+    role = serializers.ChoiceField(
+        choices=[
+            ('Agent', 'Agent'),
+            ('Customer', 'Customer')
+        ]
+    )
+
+    class Meta:
+        model = User
+        fields = ['email', 'role']
+
+    def update(self, instance, validated_data):
+        role = validated_data.pop('role')
+
+        instance.email = validated_data.get('email', instance.email)
+        instance.save()
+
+        group = Group.objects.get(name=role)
+        instance.groups.set([group])
+
+        return instance
+
+    def to_representation(self, instance):
+        return {
+            'id': instance.id,
+            'username': instance.username,
+            'email': instance.email,
+            'role': instance.groups.first().name if instance.groups.exists() else None
+        }
