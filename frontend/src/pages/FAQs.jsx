@@ -21,7 +21,7 @@ function FAQs({ onBack }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/faqs/',
+        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/faqs/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -50,7 +50,7 @@ function FAQs({ onBack }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/faqs/',
+        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/faqs/',
         {
           method: 'POST',
           headers: {

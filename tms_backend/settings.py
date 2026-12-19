@@ -29,7 +29,13 @@ SECRET_KEY = 'os.getenv("DJANGO_SECRET_KEY")'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'sixth-kick-continuity-consecutive.trycloudflare.com',
+]
+]
 
 
 # Application definition
@@ -146,4 +152,5 @@ SIMPLE_JWT = {
 }
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+     "https://kirankumar2354.github.io",
 ]

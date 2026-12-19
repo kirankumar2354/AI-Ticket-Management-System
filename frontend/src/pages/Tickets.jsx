@@ -18,7 +18,7 @@ function Tickets({ onBack }) {
   const [ordering, setOrdering] = useState('-created_at')
 
   const fetchTickets = async (
-    url = 'http://127.0.0.1:8000/api/tickets/list/'
+    url = 'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/list/'
   ) => {
     setLoading(true)
     setError('')
@@ -64,7 +64,7 @@ function Tickets({ onBack }) {
 
   params.append('ordering', ordering)
 
-  const url = `http://127.0.0.1:8000/api/tickets/list/?${params.toString()}`
+  const url = `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/list/?${params.toString()}`
 
   fetchTickets(url)
 }

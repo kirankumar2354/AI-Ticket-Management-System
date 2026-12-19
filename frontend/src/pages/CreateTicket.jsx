@@ -17,7 +17,7 @@ function CreateTicket({ onBack }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/tickets/create/',
+        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/create/',
         {
           method: 'POST',
           headers: {

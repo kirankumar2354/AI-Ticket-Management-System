@@ -21,7 +21,7 @@ function Users({ onBack }) {
   const fetchUsers = async () => {
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/auth/admin/users/',
+        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/auth/admin/users/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -50,7 +50,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/auth/admin/create-user/',
+        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/auth/admin/create-user/',
         {
           method: 'POST',
           headers: {
@@ -104,7 +104,7 @@ function Users({ onBack }) {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:8000/api/auth/admin/users/update/${editId}/`,
+      `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/auth/admin/users/update/${editId}/`,
       {
         method: 'PATCH',
         headers: {
@@ -153,7 +153,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/auth/admin/users/${user.id}/`,
+        `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/auth/admin/users/${user.id}/`,
         {
           method: 'DELETE',
           headers: {
