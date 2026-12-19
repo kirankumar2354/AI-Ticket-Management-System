@@ -132,7 +132,7 @@ Start the Django server:
 python manage.py runserver
 ```
 
-Backend URL: http://https://sixth-kick-continuity-consecutive.trycloudflare.com/
+Backend URL: http://https://segment-charming-hero-clocks.trycloudflare.com/
 
 ### 3. Frontend Setup
 

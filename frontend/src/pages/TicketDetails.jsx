@@ -25,7 +25,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/detail/${ticketId}/`,
+        `http://https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/detail/${ticketId}/`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -59,7 +59,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/assign/${ticketId}/`,
+        `http://https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/assign/${ticketId}/`,
         {
           method: 'PATCH',
           headers: {
@@ -94,7 +94,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/status/${ticketId}/`,
+        `http://https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/status/${ticketId}/`,
         {
           method: 'PATCH',
           headers: {
@@ -130,7 +130,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/ai-reply/',
+        'http://https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/ai-reply/',
         {
           method: 'POST',
           headers: {

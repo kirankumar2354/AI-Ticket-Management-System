@@ -25,7 +25,7 @@ function Dashboard() {
   const fetchStats = async () => {
     try {
       const response = await fetch(
-        'http://https://sixth-kick-continuity-consecutive.trycloudflare.com/api/tickets/stats/',
+        'http://https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/stats/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,

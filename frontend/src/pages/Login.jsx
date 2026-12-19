@@ -13,7 +13,7 @@ function Login() {
     setMessage('')
 
     try {
-      const response = await fetch('https://sixth-kick-continuity-consecutive.trycloudflare.com/api/auth/login/', {
+      const response = await fetch('https://segment-charming-hero-clocks.trycloudflare.com/api/auth/login/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
