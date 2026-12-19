@@ -21,7 +21,7 @@ function Users({ onBack }) {
   const fetchUsers = async () => {
     try {
       const response = await fetch(
-        'http://https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/',
+        'https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -50,7 +50,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        'http://https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/create-user/',
+        'https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/create-user/',
         {
           method: 'POST',
           headers: {
@@ -104,7 +104,7 @@ function Users({ onBack }) {
 
   try {
     const response = await fetch(
-      `http://https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/update/${editId}/`,
+      `https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/update/${editId}/`,
       {
         method: 'PATCH',
         headers: {
@@ -153,7 +153,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        `http://https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/${user.id}/`,
+        `https://segment-charming-hero-clocks.trycloudflare.com/api/auth/admin/users/${user.id}/`,
         {
           method: 'DELETE',
           headers: {
