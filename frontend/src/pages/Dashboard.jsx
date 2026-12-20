@@ -25,7 +25,8 @@ function Dashboard() {
   const fetchStats = async () => {
     try {
       const response = await fetch(
-       'https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/stats/',
+       'https://making-scenarios-bras-effects.trycloudflare.com/api/tickets/stats/',
+       
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,

@@ -32,7 +32,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    'segment-charming-hero-clocks.trycloudflare.com',
+    'making-scenarios-bras-effects.trycloudflare.com',
 ]
 
 

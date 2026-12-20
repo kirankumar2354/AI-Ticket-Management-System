@@ -132,7 +132,7 @@ Start the Django server:
 python manage.py runserver
 ```
 
-Backend URL: http://https://segment-charming-hero-clocks.trycloudflare.com/
+Backend URL: https://making-scenarios-bras-effects.trycloudflare.com/
 
 ### 3. Frontend Setup
 

@@ -17,7 +17,7 @@ function CreateTicket({ onBack }) {
 
     try {
       const response = await fetch(
-        'https://segment-charming-hero-clocks.trycloudflare.com/api/tickets/create/',
+        'https://making-scenarios-bras-effects.trycloudflare.com/api/tickets/create/',
         {
           method: 'POST',
           headers: {
