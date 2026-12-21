@@ -50,7 +50,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        'https://tommy-ooo-yours-animal.trycloudflare.com /api/auth/admin/create-user/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com/api/auth/admin/create-user/',
         {
           method: 'POST',
           headers: {
@@ -104,7 +104,7 @@ function Users({ onBack }) {
 
   try {
     const response = await fetch(
-      `https://tommy-ooo-yours-animal.trycloudflare.com /api/auth/admin/users/update/${editId}/`,
+      `https://tommy-ooo-yours-animal.trycloudflare.com/api/auth/admin/users/update/${editId}/`,
       {
         method: 'PATCH',
         headers: {
@@ -153,7 +153,7 @@ function Users({ onBack }) {
 
     try {
       const response = await fetch(
-        `https://tommy-ooo-yours-animal.trycloudflare.com /api/auth/admin/users/${user.id}/`,
+        `https://tommy-ooo-yours-animal.trycloudflare.com/api/auth/admin/users/${user.id}/`,
         {
           method: 'DELETE',
           headers: {

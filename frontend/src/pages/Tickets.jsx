@@ -64,7 +64,7 @@ function Tickets({ onBack }) {
 
   params.append('ordering', ordering)
 
-  const url = `https://tommy-ooo-yours-animal.trycloudflare.com /api/tickets/list/?${params.toString()}`
+  const url = `https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/list/?${params.toString()}`
 
   fetchTickets(url)
 }
