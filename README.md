@@ -132,7 +132,7 @@ Start the Django server:
 python manage.py runserver
 ```
 
-Backend URL: https://making-scenarios-bras-effects.trycloudflare.com/
+Backend URL: https://actual-effort-legend-integrity.trycloudflare.com/
 
 ### 3. Frontend Setup
 

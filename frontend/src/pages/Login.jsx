@@ -13,7 +13,7 @@ function Login() {
     setMessage('')
 
     try {
-      const response = await fetch('https://making-scenarios-bras-effects.trycloudflare.com/api/auth/login/', {
+      const response = await fetch('https://actual-effort-legend-integrity.trycloudflare.com/api/auth/login/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
