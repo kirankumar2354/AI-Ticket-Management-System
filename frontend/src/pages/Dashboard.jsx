@@ -25,7 +25,7 @@ function Dashboard() {
   const fetchStats = async () => {
     try {
       const response = await fetch(
-       'https://tommy-ooo-yours-animal.trycloudflare.com /api/tickets/stats/',
+       'https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/stats/',
        
         {
           headers: {

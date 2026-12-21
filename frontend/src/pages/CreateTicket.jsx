@@ -17,7 +17,7 @@ function CreateTicket({ onBack }) {
 
     try {
       const response = await fetch(
-        'https://tommy-ooo-yours-animal.trycloudflare.com /api/tickets/create/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/create/',
         {
           method: 'POST',
           headers: {

@@ -130,7 +130,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        'https://tommy-ooo-yours-animal.trycloudflare.com /api/tickets/ai-reply/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/ai-reply/',
         {
           method: 'POST',
           headers: {

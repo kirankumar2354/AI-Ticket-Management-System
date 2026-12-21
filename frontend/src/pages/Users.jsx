@@ -21,7 +21,7 @@ function Users({ onBack }) {
   const fetchUsers = async () => {
     try {
       const response = await fetch(
-        'https://tommy-ooo-yours-animal.trycloudflare.com /api/auth/admin/users/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com/api/auth/admin/users/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,

@@ -18,7 +18,7 @@ function Tickets({ onBack }) {
   const [ordering, setOrdering] = useState('-created_at')
 
   const fetchTickets = async (
-    url = 'https://tommy-ooo-yours-animal.trycloudflare.com /api/tickets/list/'
+    url = 'https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/list/'
   ) => {
     setLoading(true)
     setError('')
