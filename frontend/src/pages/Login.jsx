@@ -13,7 +13,7 @@ function Login() {
     setMessage('')
 
     try {
-      const response = await fetch('https://tommy-ooo-yours-animal.trycloudflare.com/api/auth/login/', {
+      const response = await fetch('https://handbook-chronicles-amongst-aids.trycloudflare.com/api/auth/login/', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -132,7 +132,7 @@ Start the Django server:
 python manage.py runserver
 ```
 
-Backend URL: https://tommy-ooo-yours-animal.trycloudflare.com /
+Backend URL: https://handbook-chronicles-amongst-aids.trycloudflare.com /
 
 ### 3. Frontend Setup
 

@@ -5,5 +5,4 @@ function App() {
     <Login />
   )
 }
-tommy-ooo-yours-animal.trycloudflare.com 
 export default App

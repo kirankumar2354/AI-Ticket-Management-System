@@ -32,7 +32,7 @@ DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
-    'tommy-ooo-yours-animal.trycloudflare.com ',
+    'handbook-chronicles-amongst-aids.trycloudflare.com ',
 ]
 
 

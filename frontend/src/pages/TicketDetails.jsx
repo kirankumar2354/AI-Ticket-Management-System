@@ -25,7 +25,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/detail/${ticketId}/`,
+        `https://handbook-chronicles-amongst-aids.trycloudflare.com/api/tickets/detail/${ticketId}/`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -59,7 +59,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/assign/${ticketId}/`,
+        `https://handbook-chronicles-amongst-aids.trycloudflare.com/api/tickets/assign/${ticketId}/`,
         {
           method: 'PATCH',
           headers: {
@@ -94,7 +94,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        `https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/status/${ticketId}/`,
+        `https://handbook-chronicles-amongst-aids.trycloudflare.com/api/tickets/status/${ticketId}/`,
         {
           method: 'PATCH',
           headers: {
@@ -130,7 +130,7 @@ function TicketDetails({ ticketId, onBack }) {
 
     try {
       const response = await fetch(
-        'https://tommy-ooo-yours-animal.trycloudflare.com/api/tickets/ai-reply/',
+        'https://handbook-chronicles-amongst-aids.trycloudflare.com/api/tickets/ai-reply/',
         {
           method: 'POST',
           headers: {
