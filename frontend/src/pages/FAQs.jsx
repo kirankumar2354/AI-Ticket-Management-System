@@ -21,7 +21,7 @@ function FAQs({ onBack }) {
 
     try {
       const response = await fetch(
-        'https://actual-effort-legend-integrity.trycloudflare.com/api/faqs/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com /api/faqs/',
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('access')}`,
@@ -50,7 +50,7 @@ function FAQs({ onBack }) {
 
     try {
       const response = await fetch(
-        'https://actual-effort-legend-integrity.trycloudflare.com/api/faqs/',
+        'https://tommy-ooo-yours-animal.trycloudflare.com /api/faqs/',
         {
           method: 'POST',
           headers: {
